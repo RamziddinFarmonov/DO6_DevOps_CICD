@@ -112,7 +112,7 @@ Ishingiz natijasi sifatida siz quyida tavsiflangan ikkita virtual mashina obrazi
 **== Topshiriq ==**
 
 ##### *Ubuntu Server 22.04 LTS* virtual mashinasini ko’taring.
-*Loyihaning oxirida virtual mashina obrazining dampini saqlash kerakligiga tayyor bo'ling.*
+
 
 ##### Virtual mashinaga **gitlab-runner** yuklab oling va o'rnating.**
 
