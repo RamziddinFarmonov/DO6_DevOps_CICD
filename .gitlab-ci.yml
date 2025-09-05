@@ -1,0 +1,22 @@
+stages:
+  - build
+
+build_cat:
+  stage: build
+  script:
+    - echo "Building cat..."
+    - make -C src/02/cat
+  artifacts:
+    paths:
+      - src/02/cat/
+    expire_in: 30 days
+
+build_grep:
+  stage: build
+  script:
+    - echo "Building grep..."
+    - make -C src/02/grep
+  artifacts:
+    paths:
+      - src/02/grep/
+    expire_in: 30 days
