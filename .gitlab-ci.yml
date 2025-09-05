@@ -1,22 +1,24 @@
+image: gcc:latest
+
 stages:
   - build
 
 build_cat:
   stage: build
   script:
-    - echo "Building cat..."
-    - make -C src/02/cat
+    - cd src/02/cat
+    - make
   artifacts:
     paths:
-      - src/02/cat/
+      - src/02/cat/s21_cat.exe
     expire_in: 30 days
 
 build_grep:
   stage: build
   script:
-    - echo "Building grep..."
-    - make -C src/02/grep
+    - cd src/02/grep
+    - make
   artifacts:
     paths:
-      - src/02/grep/
+      - src/02/grep/s21_grep
     expire_in: 30 days
