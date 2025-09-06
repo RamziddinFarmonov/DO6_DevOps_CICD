@@ -12,6 +12,7 @@ build_cat:
     paths:
       - src/02/cat/s21_cat.exe
     expire_in: 30 days
+    when: always
 
 build_grep:
   stage: build
@@ -22,3 +23,4 @@ build_grep:
     paths:
       - src/02/grep/s21_grep
     expire_in: 30 days
+    when: always

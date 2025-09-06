@@ -19,9 +19,9 @@ void add_pattern(Options *opts, const char *pattern) {
         strncpy(opts->patterns[opts->pattern_count++], pattern, MAX_PATTERN - 1);
     }
 }
-
 void parse_args(int argc, char *argv[], Options *opts, int *file_index) {
-    for (int i = 1; i < argc; i++) {
+    int i = 1;
+    while (i < argc) {
         if (argv[i][0] == '-') {
             for (size_t j = 1; argv[i][j]; j++) {
                 switch (argv[i][j]) {
@@ -29,6 +29,9 @@ void parse_args(int argc, char *argv[], Options *opts, int *file_index) {
                         opts->e = true;
                         if (i + 1 < argc) {
                             add_pattern(opts, argv[++i]);
+                        } else {
+                            fprintf(stderr, "Option -e requires an argument\n");
+                            exit(1);
                         }
                         break;
                     case 'f':
@@ -45,6 +48,9 @@ void parse_args(int argc, char *argv[], Options *opts, int *file_index) {
                             } else if (!opts->s) {
                                 perror(argv[i]);
                             }
+                        } else {
+                            fprintf(stderr, "Option -f requires an argument\n");
+                            exit(1);
                         }
                         break;
                     case 'i': opts->i = true; break;
@@ -53,13 +59,14 @@ void parse_args(int argc, char *argv[], Options *opts, int *file_index) {
                     case 'n': opts->n = true; break;
                     case 'h': opts->h = true; break;
                     case 's': opts->s = true; break;
-                    case 'o': opts->o = true; break; 
+                    case 'o': opts->o = true; break;
                     default:
                         if (!opts->s)
                             fprintf(stderr, "Unknown flag: -%c\n", argv[i][j]);
                         exit(1);
                 }
             }
+            i++;
         } else {
             *file_index = i;
             if (!opts->e && !opts->f && opts->pattern_count == 0) {
