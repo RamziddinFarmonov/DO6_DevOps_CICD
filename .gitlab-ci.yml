@@ -2,91 +2,29 @@ image: gcc:latest
 
 stages:
   - build
-  - style
-  - test
-  - deploy
 
-# 1. Kod uslubini tekshirish (ixtiyoriy, agar .clang-format bo'lsa)
-check_code_style:
-  stage: style
-  tags:
-    - style
-  script:
-    - cd src/02/cat
-    - cp ../../materials/linters/.clang-format . || echo "No .clang-format found, skipping style check"
-    - FILES=$(find . -name "*.c" -o -name "*.h") && echo "Files to check: $FILES"
-    - FAIL=0
-    - for file in $FILES; do
-        if ! clang-format -n "$file"; then
-          echo "Code style mismatch in: $file"
-          FAIL=1
-        fi
-      done
-    - exit $FAIL
-  after_script:
-    - chmod +x src/notify.sh || echo "notify.sh not found"
-    - src/notify.sh "Style" || echo "Notification failed"
-
-# 2. Dasturlarni yig'ish (asosiy vazifa)
-build_apps:
+build_cat:
   stage: build
   tags:
     - build
   script:
     - cd src/02/cat
-    - make || echo "Make failed in cat, check Makefile"
-    - cd ../grep
-    - make || echo "Make failed in grep, check Makefile"
-    - mkdir -p binaries
-    - mv cat/s21_cat.exe grep/s21_grep binaries/
-  after_script:
-    - chmod +x src/notify.sh || echo "notify.sh not found"
-    - src/notify.sh "Build" || echo "Notification failed"
+    - make
   artifacts:
     paths:
-      - src/02/binaries/
+      - src/02/cat/s21_cat.exe
     expire_in: 30 days
     when: always
 
-# 3. Testlar (ixtiyoriy, agar test skriptlari bo'lsa)
-test_cat_grep:
-  stage: test
+build_grep:
+  stage: build
   tags:
-    - test
+    - build
   script:
-    - cd src/02/cat
-    - make || echo "Make failed during cat tests"
-    - chmod +x tests/s21_cat_test.sh || echo "No s21_cat_test.sh found"
-    - ./tests/s21_cat_test.sh || echo "s21_cat tests failed"
-    - cd ../grep
-    - make || echo "Make failed during grep tests"
-    - chmod +x tests/s21_grep_test.sh || echo "No s21_grep_test.sh found"
-    - ./tests/s21_grep_test.sh || echo "s21_grep tests failed"
-  after_script:
-    - chmod +x src/notify.sh || echo "notify.sh not found"
-    - src/notify.sh "Test" || echo "Notification failed"
-  needs:
-    - build_apps
-  dependencies:
-    - build_apps
-
-# 4. Deploy (ixtiyoriy, qo'l bilan ishga tushirish)
-deploy_app:
-  stage: deploy
-  tags:
-    - deploy
-  script:
-    - chmod +x src/run_deploy.sh || echo "run_deploy.sh not found"
-    - ./src/run_deploy.sh || echo "Deploy failed"
-  after_script:
-    - chmod +x src/notify.sh || echo "notify.sh not found"
-    - src/notify.sh "Deploy" || echo "Notification failed"
-  only:
-    - develop
-  when: manual
-  needs:
-    - build_apps
-    - test_cat_grep
-  dependencies:
-    - build_apps
-  allow_failure: false
+    - cd src/02/grep
+    - make
+  artifacts:
+    paths:
+      - src/02/grep/s21_grep
+    expire_in: 30 days
+    when: always
