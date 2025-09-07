@@ -5,8 +5,6 @@ stages:
 
 build_cat:
   stage: build
-  tags:
-    - build
   script:
     - cd src/02/cat
     - make
@@ -18,8 +16,6 @@ build_cat:
 
 build_grep:
   stage: build
-  tags:
-    - build
   script:
     - cd src/02/grep
     - make
