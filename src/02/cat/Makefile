@@ -1,8 +1,8 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -std=c11
 
 SRC = s21_cat.c
-OUT = s21_cat.exe
+OUT = s21_cat  
 
 all: $(OUT)
 
