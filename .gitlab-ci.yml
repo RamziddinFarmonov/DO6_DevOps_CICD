@@ -1,8 +1,12 @@
+stages:
+  - build
+
 build_do_samples: 
   stage: build
+  image: gcc:latest  
   script: 
     - cd code-samples
-    - make
+    - make  
     - echo "success" > build_status.txt
   artifacts:
     paths:
