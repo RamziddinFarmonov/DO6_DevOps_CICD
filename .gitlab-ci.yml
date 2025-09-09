@@ -1,19 +1,18 @@
 stages:
-  - yigish
+  - build
 
-do-dasturini-yigish:
-  stage: yigish
-  image: gcc:latest  # Kompilyatsiya uchun GCC image
-  before_script:
-    - cd code-samples  # code-samples papkasiga o'tish
+build-do-app:
+  stage: build
+  image: gcc:latest
   script:
-    - make  # Dasturni yig'ish (kompilyatsiya qilish)
-  after_script:
-    - echo "Yig'ish muvaffaqiyatli yakunlandi!"
+    - cd code-samples
+    - make
+    - echo "Build completed successfully!"
   artifacts:
     paths:
-      - code-samples/DO  # Yig'ilgan dastur fayli
-    expire_in: 30 days  # 30 kun saqlanadi
+      - code-samples/DO
+    expire_in: 30 days
   only:
-    - main  # Asosiy branch
+    - main
     - master
+    - develop 
