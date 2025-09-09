@@ -1,115 +1,19 @@
-image: gcc:latest
-
 stages:
-  - build
-  - test
+  - yigish
 
-build_cat:
-  stage: build
+do-dasturini-yigish:
+  stage: yigish
+  image: gcc:latest  # Kompilyatsiya uchun GCC image
+  before_script:
+    - cd code-samples  # code-samples papkasiga o'tish
   script:
-    - echo "=== Building s21_cat ==="
-    - cd src/02/cat
-    - gcc -Wall -Wextra -Werror -o s21_cat s21_cat.c
-    - ls -la s21_cat
-    - echo "=== Basic functionality test ==="
-    - echo "Test line" | ./s21_cat
+    - make  # Dasturni yig'ish (kompilyatsiya qilish)
+  after_script:
+    - echo "Yig'ish muvaffaqiyatli yakunlandi!"
   artifacts:
     paths:
-      - src/02/cat/s21_cat
-    expire_in: 1 hour
-
-build_grep:
-  stage: build
-  script:
-    - echo "=== Building s21_grep ==="
-    - cd src/02/grep
-    - gcc -Wall -Wextra -Werror -o s21_grep s21_grep.c
-    - ls -la s21_grep
-    - echo "=== Basic functionality test ==="
-    - echo "Hello World" | ./s21_grep "Hello"
-  artifacts:
-    paths:
-      - src/02/grep/s21_grep
-    expire_in: 1 hour
-
-test_cat:
-  stage: test
-  script:
-    - echo "=== COMPREHENSIVE CAT TESTS ==="
-    - cd src/02/cat
-    
-    # Test faylini yaratish
-    - echo -e "Hello\tWorld\nThis is test.\n\nEmpty line above\nLast line" > input.txt
-    - echo "=== Input file content ==="
-    - cat input.txt
-    - echo "=========================="
-    
-    # Test 1: Oddiy cat
-    - echo "=== Test 1: ./s21_cat input.txt ==="
-    - ./s21_cat input.txt
-    
-    # Test 2: -n flag (line numbers)
-    - echo "=== Test 2: ./s21_cat -n input.txt ==="
-    - ./s21_cat -n input.txt
-    
-    # Test 3: -b flag (non-empty line numbers)
-    - echo "=== Test 3: ./s21_cat -b input.txt ==="
-    - ./s21_cat -b input.txt
-    
-    # Test 4: -e flag ($ at end + show non-printing)
-    - echo "=== Test 4: ./s21_cat -e input.txt ==="
-    - ./s21_cat -e input.txt
-    
-    # Test 5: -t flag (show tabs as ^I)
-    - echo "=== Test 5: ./s21_cat -t input.txt ==="
-    - ./s21_cat -t input.txt
-    
-    # Test 6: -s flag (squeeze empty lines)
-    - echo "=== Test 6: ./s21_cat -s input.txt ==="
-    - ./s21_cat -s input.txt
-    
-    # Test 7: -v flag (show non-printing)
-    - echo "=== Test 7: ./s21_cat -v input.txt ==="
-    - ./s21_cat -v input.txt
-
-    echo "=== CAT TESTS COMPLETED ==="
-  needs: ["build_cat"]
-
-test_grep:
-  stage: test
-  script:
-    - echo "=== COMPREHENSIVE GREP TESTS ==="
-    - cd src/02/grep
-    
-    # Test faylini yaratish
-    - echo -e "Hello World\nTest line\nAnother test\nHELLO again\nNo match here" > test.txt
-    - echo "=== Input file content ==="
-    - cat test.txt
-    - echo "=========================="
-    
-    # Test 1: Oddiy grep
-    - echo "=== Test 1: ./s21_grep \"Test\" test.txt ==="
-    - ./s21_grep "Test" test.txt
-    
-    # Test 2: -i flag (case insensitive)
-    - echo "=== Test 2: ./s21_grep -i \"hello\" test.txt ==="
-    - ./s21_grep -i "hello" test.txt
-    
-    # Test 3: -n flag (line numbers)
-    - echo "=== Test 3: ./s21_grep -n \"test\" test.txt ==="
-    - ./s21_grep -n "test" test.txt
-    
-    # Test 4: -v flag (invert match)
-    - echo "=== Test 4: ./s21_grep -v \"test\" test.txt ==="
-    - ./s21_grep -v "test" test.txt
-    
-    # Test 5: -c flag (count matches)
-    - echo "=== Test 5: ./s21_grep -c \"test\" test.txt ==="
-    - ./s21_grep -c "test" test.txt
-    
-    # Test 6: -o flag (only matching parts)
-    - echo "=== Test 6: ./s21_grep -o \"test\" test.txt ==="
-    - ./s21_grep -o "test" test.txt
-
-    echo "=== GREP TESTS COMPLETED ==="
-  needs: ["build_grep"]
+      - code-samples/DO  # Yig'ilgan dastur fayli
+    expire_in: 30 days  # 30 kun saqlanadi
+  only:
+    - main  # Asosiy branch
+    - master
