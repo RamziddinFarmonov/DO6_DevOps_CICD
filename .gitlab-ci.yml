@@ -1,18 +1,22 @@
-image: debian:stable
-
 stages:
   - build
 
-build_from_do:
+build_cat:
   stage: build
-  before_script:
-    - apt-get update -qq
-    - apt-get install -y build-essential
   script:
-    - echo "Building src/DO/code-samples..."
-    - cd src/DO/code-samples || exit 1
+    - cd src/02/cat
     - make
   artifacts:
     paths:
-      - src/DO/code-samples/build/
-    expire_in: 30 days
+      - src/02/cat/s21_cat.exe  
+    expire_in: 30 days         
+
+build_grep:
+  stage: build
+  script:
+    - cd src/02/grep
+    - make
+  artifacts:
+    paths:
+      - src/02/grep/s21_grep
+    expire_in: 30 days         
