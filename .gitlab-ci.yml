@@ -8,7 +8,7 @@ build_cat:
     - make
   artifacts:
     paths:
-      - src/02/cat/s21_cat.exe  
+      - src/02/cat/s21_cat
     expire_in: 30 days         
 
 build_grep:

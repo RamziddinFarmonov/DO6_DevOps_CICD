@@ -2,7 +2,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -Werror
 
 SRC = s21_cat.c
-OUT = s21_cat.exe
+OUT = s21_cat
 
 all: $(OUT)
 
