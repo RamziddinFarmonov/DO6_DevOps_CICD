@@ -1,86 +1,18 @@
-image: ubuntu:latest
+image: debian:stable
 
 stages:
   - build
-  - test
 
-before_script:
-  - apt-get update -y
-  - apt-get install -y gcc make
-
-build_cat:
+build_from_do:
   stage: build
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y build-essential
   script:
-    - echo "=== Building Cat ==="
-    - echo "Current directory: $(pwd)"
-    - echo "Listing files:"
-    - ls -la
-    - echo "=== Entering cat directory ==="
-    - cd src/02/cat
-    - echo "Now in: $(pwd)"
-    - echo "Files in cat directory:"
-    - ls -la
-    - echo "=== Compiling ==="
+    - echo "Building src/DO/code-samples..."
+    - cd src/DO/code-samples || exit 1
     - make
-    - echo "=== Checking executable ==="
-    - ls -la s21_cat
-    - echo "=== Basic test ==="
-    - echo "Test" | ./s21_cat
   artifacts:
     paths:
-      - src/02/cat/s21_cat
-    when: always
-
-build_grep:
-  stage: build
-  script:
-    - echo "=== Building Grep ==="
-    - echo "Current directory: $(pwd)"
-    - echo "=== Entering grep directory ==="
-    - cd src/02/grep
-    - echo "Now in: $(pwd)"
-    - echo "Files in grep directory:"
-    - ls -la
-    - echo "=== Compiling ==="
-    - make
-    - echo "=== Checking executable ==="
-    - ls -la s21_grep
-    - echo "=== Basic test ==="
-    - echo "Hello" | ./s21_grep "Hello"
-  artifacts:
-    paths:
-      - src/02/grep/s21_grep
-    when: always
-
-test_cat:
-  stage: test
-  script:
-    - echo "=== Testing Cat ==="
-    - cd src/02/cat
-    - echo "=== Creating test files ==="
-    - echo "Line 1" > test_file.txt
-    - echo "Line 2" >> test_file.txt
-    - echo "=== Testing without flags ==="
-    - ./s21_cat test_file.txt
-    - echo "=== Testing with -n flag ==="
-    - ./s21_cat -n test_file.txt
-    - echo "=== Testing with -b flag ==="
-    - ./s21_cat -b test_file.txt
-  needs: ["build_cat"]
-
-test_grep:
-  stage: test
-  script:
-    - echo "=== Testing Grep ==="
-    - cd src/02/grep
-    - echo "=== Creating test files ==="
-    - echo "Hello World" > test_file.txt
-    - echo "Test line" >> test_file.txt
-    - echo "Another test" >> test_file.txt
-    - echo "=== Basic search test ==="
-    - ./s21_grep "Test" test_file.txt
-    - echo "=== Case insensitive test ==="
-    - ./s21_grep -i "hello" test_file.txt
-    - echo "=== Line number test ==="
-    - ./s21_grep -n "test" test_file.txt
-  needs: ["build_grep"]
+      - src/DO/code-samples/build/
+    expire_in: 30 days
