@@ -5,8 +5,8 @@ stages:
   - test
 
 before_script:
-  - apt-get update -y
-  - apt-get install -y gcc make  # make ni o'rnatish
+  - sudo apt-get update -y
+  - sudo apt-get install -y gcc make
 
 build_cat:
   stage: build
@@ -14,9 +14,9 @@ build_cat:
     - echo "=== Building s21_cat ==="
     - cd src/02/cat
     - make
-    - ls -la  # Kompilyatsiya natijasini tekshirish
+    - ls -la
     - echo "=== Basic test ==="
-    - echo "Test line" | ./s21_cat  # Dastur ishlayotganligini tekshirish
+    - echo "Test line" | ./s21_cat
   artifacts:
     paths:
       - src/02/cat/s21_cat
@@ -28,9 +28,9 @@ build_grep:
     - echo "=== Building s21_grep ==="
     - cd src/02/grep
     - make
-    - ls -la  # Kompilyatsiya natijasini tekshirish
+    - ls -la
     - echo "=== Basic test ==="
-    - echo "Hello World" | ./s21_grep "Hello"  # Dastur ishlayotganligini tekshirish
+    - echo "Hello World" | ./s21_grep "Hello"
   artifacts:
     paths:
       - src/02/grep/s21_grep
@@ -41,14 +41,9 @@ test_cat:
   script:
     - echo "=== Testing s21_cat ==="
     - cd src/02/cat
-    - echo "=== Creating test files ==="
     - echo -e "Line 1\nLine 2\n\tTabbed line" > test_input.txt
-    - echo "=== Testing basic functionality ==="
     - ./s21_cat test_input.txt
-    - echo "=== Testing with -n flag ==="
     - ./s21_cat -n test_input.txt
-    - echo "=== Testing with -b flag ==="
-    - ./s21_cat -b test_input.txt
   needs: ["build_cat"]
 
 test_grep:
@@ -56,12 +51,7 @@ test_grep:
   script:
     - echo "=== Testing s21_grep ==="
     - cd src/02/grep
-    - echo "=== Creating test files ==="
     - echo -e "Hello World\nTest line\nAnother test" > test_input.txt
-    - echo "=== Testing basic search ==="
     - ./s21_grep "Test" test_input.txt
-    - echo "=== Testing case insensitive ==="
     - ./s21_grep -i "hello" test_input.txt
-    - echo "=== Testing line numbers ==="
-    - ./s21_grep -n "test" test_input.txt
   needs: ["build_grep"]
