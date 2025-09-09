@@ -3,10 +3,11 @@ stages:
 
 build_do_samples: 
   stage: build
-  image: gcc:latest  
+  image: gcc:latest
   script: 
     - cd code-samples
-    - make  
+    - which make || apt update && apt install -y make  # make borligini tekshirish, yo'q bo'lsa o'rnatish
+    - make
     - echo "success" > build_status.txt
   artifacts:
     paths:
