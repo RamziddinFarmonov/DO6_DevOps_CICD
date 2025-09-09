@@ -6,9 +6,11 @@ build_do_samples:
   image: gcc:latest
   script: 
     - cd code-samples
-    - which make || apt update && apt install -y make  # make borligini tekshirish, yo'q bo'lsa o'rnatish
-    - make
+    - echo "Compiling DO application..."
+    - gcc -Wall -o DO main.c
+    - ls -la DO  # fayl yaratilganligini tekshirish
     - echo "success" > build_status.txt
+    - echo "Build completed successfully!"
   artifacts:
     paths:
       - code-samples/DO
