@@ -10,10 +10,12 @@ build-job:
     - sudo apt update && sudo apt install -y make
     - cd code-samples
     - make
+    - echo "success" > build_status.txt
   artifacts:
     paths:
       - code-samples/build/
-      - code-samples/DO  # Dasturni artefakt sifatida saqlash
+      - code-samples/DO
+      - code-samples/build_status.txt
     expire_in: 30 days
   tags:
     - CI_CD
@@ -21,23 +23,24 @@ build-job:
 style_check:
   stage: style
   script:
-    - clang-format --version || echo "Clang-format yo'q, test o'tkazildi" && exit 0
+    - clang-format --version || (echo "Clang-format yo'q, test o'tkazildi" && exit 0)
     - cd code-samples
     - clang-format -n -Werror --style=Google *.c || exit 1
     - echo "success" > style_status.txt
   artifacts:
     paths:
       - code-samples/style_status.txt
-    expire_in: 30 days 
+    expire_in: 30 days
   tags:
     - CI_CD
+  needs: ["build-job"]
 
 integration_tests:
   stage: test
   script:
     - cd code-samples
-    - chmod +x tests.sh  # Test skriptini ishga tayyorlash
-    - ./tests.sh  # Testlarni ishga tushirish
+    - chmod +x tests.sh
+    - ./tests.sh
     - echo "success" > test_status.txt
   artifacts:
     paths:
@@ -45,7 +48,7 @@ integration_tests:
     expire_in: 30 days
   tags:
     - CI_CD
-  needs: ["build-job"]  # Build bosqichi muvaffaqiyatli tugagach ishlaydi
+  needs: ["build-job"]
 
 notify_build:
   stage: notify
