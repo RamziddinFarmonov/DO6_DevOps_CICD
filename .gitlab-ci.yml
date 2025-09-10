@@ -25,6 +25,4 @@ style_check:
     paths:
       - code-samples/style_status.txt
       - expire_in: 30 days
-  allow_failture: false
-  tags:
-    - CI_CD
+  
