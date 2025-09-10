@@ -2,8 +2,7 @@ stages:
   - build
 build-job:
   stage: build
-  script:
-    - sudo apt update && sudo apt install -y make  
+  script: 
     - cd code-samples
     - make
   artifacts:
@@ -11,4 +10,4 @@ build-job:
       - code-samples/build/
     expire_in: 30 days
   tags:
-    - CI_CD
+    - CI_CDS
