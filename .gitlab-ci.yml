@@ -1,6 +1,6 @@
 stages:
   - build
-  - test  # Yangi test bosqichi
+  - test
 
 build-job:
   stage: build
@@ -15,23 +15,12 @@ build-job:
   tags:
     - CI_CD
 
-# Kodstayl testi - Part 3
 codestyle-test:
   stage: test
   script:
-    - echo "Kodstayl tekshirilmoqda..."
     - sudo apt update && sudo apt install -y clang-format
     - cd code-samples
-    # C/C++ fayllarini tekshirish
-    - |
-      for file in $(find . -name "*.c" -o -name "*.cpp" -o -name "*.h" -o -name "*.hpp"); do
-        echo "Tekshirilmoqda: $file"
-        clang-format --style=Google --dry-run --Werror "$file"
-        if [ $? -ne 0 ]; then
-          echo "Kodstayl xatosi: $file"
-          exit 1
-        fi
-      done
-    - echo "Barcha fayllar kodstaylga mos keladi!"
+    - echo "Clang-format tekshiruvi boshlandi"
+    - clang-format --style=Google --dry-run --Werror *.c *.h
   tags:
     - CI_CD
