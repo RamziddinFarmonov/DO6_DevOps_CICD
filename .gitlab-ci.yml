@@ -1,6 +1,5 @@
 stages:
   - build
-  - style
 
 build-job:
   stage: build
@@ -15,16 +14,3 @@ build-job:
   tags:
     - CI_CD
 
-style_check:
-  stage: style
-  script:
-    - clang-format --version || echo "Clang-format yo'q, test o'tkazildi" && exit 0
-    - cd code-samples
-    - clang-format -n -Werror --style=Google *.c || exit 1
-    - echo "success" > style_status.txt
-  artifacts:
-    paths:
-      - code-samples/style_status.txt
-    expire_in: 30 days 
-  tags:
-    - CI_CD
