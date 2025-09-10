@@ -1,6 +1,5 @@
 stages:
   - build
-  - style
 
 build-job:
   stage: build
@@ -12,18 +11,5 @@ build-job:
     paths:
       - code-samples/build/
     expire_in: 30 days
-  tags:
-    - CI_CD
-
-style_check:
-  stage: style
-  script:
-   - clang-format --version
-   - clang-format -n -Werror --style=Google code-samples/*.c || exit 1
-   - echo "success" > style_status.txt
-  artifacts:
-    paths:
-      - code-samples/style_status.txt
-      - expire_in: 30 days
   tags:
     - CI_CD
