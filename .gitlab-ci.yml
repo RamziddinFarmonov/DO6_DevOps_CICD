@@ -12,4 +12,4 @@ build-job:
       - code-samples/build/  
     expire_in: 30 days
   tags:
-    - d06, cicd
+    - CI/CD
