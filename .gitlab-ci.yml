@@ -25,6 +25,57 @@ style_check:
   artifacts:
     paths:
       - code-samples/style_status.txt
-    expire_in: 30 days  # 👈 TO'G'RI JOYDA
+    expire_in: 30 days 
   tags:
-    - CI_CD  # 👈 TAGS QO'SHILDI
+    - CI_CD  
+
+
+
+integration_test:
+  stage: integration_test
+  script:
+    - echo "Integratsiya testlari boshlandi..."
+    - cd code-samples
+    
+    # Testlarni ishga tushirish
+    - |
+      if [ -f "run_tests.sh" ]; then
+        # Bash test skripti mavjud
+        chmod +x run_tests.sh
+        ./run_tests.sh
+      elif [ -f "test.py" ]; then
+        # Python test skripti mavjud
+        python3 test.py
+      elif [ -f "tests/Makefile" ]; then
+        # Test Makefile mavjud
+        cd tests && make test
+      else
+        # O'zingizning testlaringizni qo'shing
+        echo "Integratsiya testlarini ishga tushirish..."
+        
+        # Misol: Dasturni turli parametrlar bilan ishga tushirish
+        if [ -f "build/myprogram" ]; then
+          ./build/myprogram --help
+          ./build/myprogram --version
+          echo "Test 1: Asosiy funksionalitet" > test_results.txt
+          ./build/myprogram input.txt output.txt && echo "Test 1: OK" >> test_results.txt || echo "Test 1: FAIL" >> test_results.txt
+        else
+          echo "Dastur fayli topilmadi" > test_results.txt
+        fi
+      fi
+      
+    # Test natijalarini tekshirish
+    - |
+      if [ $? -ne 0 ]; then
+        echo " Integratsiya testlari muvaffaqiyatsiz tugadi!"
+        exit 1
+      else
+        echo " Integratsiya testlari muvaffaqiyatli tugadi!"
+      fi
+  artifacts:
+    paths:
+      - code-samples/test_results.txt
+    expire_in: 30 days
+  tags:
+    - CI_CD
+  needs: ["build-job", "style_check"] 

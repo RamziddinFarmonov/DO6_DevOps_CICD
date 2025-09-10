@@ -153,7 +153,6 @@ Tuzishdan keyin olingan fayllar (artefaktlar) 30 kundan keyin o'chiriladigan ist
 
 ### Part 3. Kodstayl testi
 
-`-` Tabriklayman, siz mutlaqo bema’ni vazifani bajardingiz. Hazil. U barcha keying vazifalarga o'tish uchun kerak edi.
 
 **== Topshiriq ==**
 
