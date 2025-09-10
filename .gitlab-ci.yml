@@ -2,7 +2,8 @@ stages:
   - build
 build-job:
   stage: build
-  script: 
+  script:
+    - sudo apt update && sudo apt install -y make  
     - cd code-samples
     - make
   artifacts:
