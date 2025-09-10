@@ -1,14 +1,37 @@
 stages:
   - build
+  - test  # Yangi test bosqichi
+
 build-job:
   stage: build
   script:
-    - sudo apt update && sudo apt install -y make  
+    - sudo apt update && sudo apt install -y make
     - cd code-samples
     - make
   artifacts:
     paths:
       - code-samples/build/
     expire_in: 30 days
+  tags:
+    - CI_CD
+
+# Kodstayl testi - Part 3
+codestyle-test:
+  stage: test
+  script:
+    - echo "Kodstayl tekshirilmoqda..."
+    - sudo apt update && sudo apt install -y clang-format
+    - cd code-samples
+    # C/C++ fayllarini tekshirish
+    - |
+      for file in $(find . -name "*.c" -o -name "*.cpp" -o -name "*.h" -o -name "*.hpp"); do
+        echo "Tekshirilmoqda: $file"
+        clang-format --style=Google --dry-run --Werror "$file"
+        if [ $? -ne 0 ]; then
+          echo "Kodstayl xatosi: $file"
+          exit 1
+        fi
+      done
+    - echo "Barcha fayllar kodstaylga mos keladi!"
   tags:
     - CI_CD
