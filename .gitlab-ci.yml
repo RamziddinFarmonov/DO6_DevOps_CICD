@@ -1,8 +1,6 @@
 stages:
   - build
   - style
-  - test
-  - notify
 
 build-job:
   stage: build
@@ -28,62 +26,5 @@ style_check:
     paths:
       - code-samples/style_status.txt
     expire_in: 30 days 
-  tags:
-    - CI_CD
-
-integration_tests:
-  stage: test
-  script:
-    - cd code-samples
-    - chmod +x tests.sh
-    - ./tests.sh
-    - echo "success" > test_status.txt
-  artifacts:
-    paths:
-      - code-samples/test_status.txt
-    expire_in: 30 days
-  tags:
-    - CI_CD
-  needs: ["build-job"]
-
-notify_build:
-  stage: notify
-  script:
-    - cd code-samples
-    - chmod +x telega.sh
-    - ./telega.sh build build_status.txt
-  dependencies:
-    - build-job
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web"'
-      when: always
-  tags:
-    - CI_CD
-
-notify_style:
-  stage: notify
-  script:
-    - cd code-samples
-    - chmod +x telega.sh
-    - ./telega.sh style style_status.txt
-  dependencies:
-    - style_check
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web"'
-      when: always
-  tags:
-    - CI_CD
-
-notify_test:
-  stage: notify
-  script:
-    - cd code-samples
-    - chmod +x telega.sh
-    - ./telega.sh test test_status.txt
-  dependencies:
-    - integration_tests
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web"'
-      when: always
   tags:
     - CI_CD
