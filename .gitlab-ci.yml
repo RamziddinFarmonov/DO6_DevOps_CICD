@@ -4,7 +4,6 @@ stages:
 build-job:
   stage: build
   script:
-    - echo "Dasturni yig'ish boshlandi"
     - cd code-samples
     - make  
   artifacts:
@@ -12,4 +11,4 @@ build-job:
       - code-samples/build/  
     expire_in: 30 days
   tags:
-    - CI/CD
+    - CI_CD
