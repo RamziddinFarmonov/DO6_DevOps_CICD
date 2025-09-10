@@ -1,18 +1,15 @@
 stages:
   - build
 
-build_do_samples: 
+build-job:
   stage: build
-  image: gcc:latest
-  script: 
+  script:
+    - echo "Dasturni yig'ish boshlandi"
     - cd code-samples
-    - echo "Compiling DO application..."
-    - gcc -Wall -o DO main.c
-    - ls -la DO  # fayl yaratilganligini tekshirish
-    - echo "success" > build_status.txt
-    - echo "Build completed successfully!"
+    - make  # yoki sizning yig'ish buyrug'ingiz
   artifacts:
     paths:
-      - code-samples/DO
-      - code-samples/build_status.txt
+      - code-samples/build/  # yig'ilgan fayllar joylashuvi
     expire_in: 30 days
+  tags:
+    - d06
