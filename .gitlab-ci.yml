@@ -4,11 +4,12 @@ stages:
 build-job:
   stage: build
   script:
+    - sudo apt update && sudo apt install -y make  # 👈 MAKE NI O'RNATISH
     - cd code-samples
-    - make  
+    - make
   artifacts:
     paths:
-      - code-samples/build/  
+      - code-samples/build/
     expire_in: 30 days
   tags:
     - CI_CD
