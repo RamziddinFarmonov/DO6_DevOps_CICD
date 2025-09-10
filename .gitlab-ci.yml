@@ -1,6 +1,5 @@
 stages:
   - build
-
 build-job:
   stage: build
   script:
