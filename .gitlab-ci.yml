@@ -13,7 +13,7 @@ build-job:
       - code-samples/build/
     expire_in: 30 days
   tags:
-    - CI_CDS
+    - CI_CD
 
     codestyle-test:
   stage: test
