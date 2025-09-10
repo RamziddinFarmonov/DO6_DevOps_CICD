@@ -5,7 +5,7 @@ stages:
 build-job:
   stage: build
   script:
-    - sudo apt update && sudo apt install -y make
+    - apt update && apt install -y make 
     - cd code-samples
     - make
   artifacts:
@@ -18,9 +18,23 @@ build-job:
 codestyle-test:
   stage: test
   script:
-    - sudo apt update && sudo apt install -y clang-format
+    - echo "Kodstayl tekshirilmoqda..."
+    - apt update && apt install -y clang-format  
     - cd code-samples
-    - echo "Clang-format tekshiruvi boshlandi"
-    - clang-format --style=Google --dry-run --Werror *.c *.h
+    # Faqat mavjud fayllarni tekshirish
+    - |
+      if [ -n "$(find . -name '*.c' -o -name '*.cpp' -o -name '*.h' -o -name '*.hpp')" ]; then
+        for file in $(find . -name "*.c" -o -name "*.cpp" -o -name "*.h" -o -name "*.hpp"); do
+          echo "Tekshirilmoqda: $file"
+          clang-format --style=Google --dry-run --Werror "$file"
+          if [ $? -ne 0 ]; then
+            echo "Kodstayl xatosi: $file"
+            exit 1
+          fi
+        done
+        echo "Barcha fayllar kodstaylga mos keladi!"
+      else
+        echo "Hech qanday C/C++ fayli topilmadi, test o'tkazildi."
+      fi
   tags:
     - CI_CD
