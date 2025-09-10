@@ -29,8 +29,55 @@ style_check:
     expire_in: 30 days 
   tags:
     - CI_CD  
+build_do_samples:
+  stage: build
+  script:
+    - cd code-samples
+    - make
+    - echo "success" > build_status.txt
+  artifacts:
+    paths:
+      - code-samples/DO
+      - code-samples/build_status.txt
+    expire_in: 30 days
 
-integration_test:
+notify_build:
+  stage: notify
+  script:
+    - cd code-samples
+    - chmod +x telega.sh
+    - ./telega.sh build build_status.txt
+  dependencies:
+    - build_do_samples
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"  $CI_PIPELINE_SOURCE == "web"'
+      when: always
+
+style_check:
+  stage: style
+  script:
+    - clang-format --version
+    - clang-format -n -Werror --style=Google code-samples/*.c  exit 1
+    - echo "success" > style_status.txt
+  artifacts:
+    paths:
+      - code-samples/style_status.txt
+    expire_in: 30 days
+  allow_failure: false
+
+notify_style:
+  stage: notify
+  script:
+    - cd code-samples
+    - chmod +x telega.sh
+    - ./telega.sh style style_status.txt
+  dependencies:
+    - style_check
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"  $CI_PIPELINE_SOURCE == "web"'
+      when: always
+
+integration_tests:
   stage: test
   script:
     - cd code-samples
@@ -39,8 +86,21 @@ integration_test:
   dependencies:
     - build_do_samples
   artifacts:
-    paths: 
+    paths:
       - code-samples/test_status.txt
     expire_in: 30 days
+  allow_failure: false
+
+notify_test:
+  stage: notify
+  script:
+    - cd code-samples
+    - chmod +x telega.sh
+    - ./telega.sh test test_status.txt
+  dependencies:
+    - integration_tests
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"  $CI_PIPELINE_SOURCE == "web"'
+      when: always
   tags:
     - CI_CD

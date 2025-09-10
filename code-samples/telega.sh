@@ -1,0 +1,15 @@
+#!/bin/bash
+  STAGE=$1
+  STATUS_FILE=$2
+  STATUS="Failed"
+
+  if [ -f "$STATUS_FILE" ] && [ "$(cat $STATUS_FILE)" = "success" ]; then
+    STATUS="Success"
+  elif [ ! -f "$STATUS_FILE" ]; then
+    STATUS="Skipped"
+  fi
+
+  MESSAGE="Pipeline Update DO6CICD\nProject: $CI_PROJECT_NAME\nLink: $CI_PROJECT_URL/pipelines/$CI_PIPELINE_ID\n$STAGE Stage: $STATUS"
+  curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" \
+    -d chat_id="$TELEGRAM_CHAT_ID" \
+    -d text="$MESSAGE"
