@@ -34,7 +34,7 @@ integration_test:
   stage: test
   script:
     - cd code-samples
-    - ./test.sh
+    - ./tests.sh
     - echo "success" > test_status.txt
   dependencies:
     - build_do_samples
