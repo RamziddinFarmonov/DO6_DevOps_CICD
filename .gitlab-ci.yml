@@ -4,8 +4,11 @@ stages:
 build-job:
   stage: build
   script:
-    - echo "Ishlayapti - $(date)"
-    - pwd
-    - ls -la
+    - cd code-samples
+    - make  
+  artifacts:
+    paths:
+      - code-samples/build/  
+    expire_in: 30 days
   tags:
-    - d06
+    - do6
