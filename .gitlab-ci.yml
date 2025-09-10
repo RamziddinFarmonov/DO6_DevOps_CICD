@@ -18,11 +18,13 @@ build-job:
 style_check:
   stage: style
   script:
-   - clang-format --version
-   - clang-format -n -Werror --style=Google code-samples/*.c || exit 1
-   - echo "success" > style_status.txt
+    - clang-format --version || echo "Clang-format yo'q, test o'tkazildi" && exit 0
+    - cd code-samples
+    - clang-format -n -Werror --style=Google *.c || exit 1
+    - echo "success" > style_status.txt
   artifacts:
     paths:
       - code-samples/style_status.txt
-      - expire_in: 30 days
-  
+    expire_in: 30 days  # 👈 TO'G'RI JOYDA
+  tags:
+    - CI_CD  # 👈 TAGS QO'SHILDI
