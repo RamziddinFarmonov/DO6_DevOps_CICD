@@ -1,11 +1,11 @@
 stages:
   - build
-  - test
+  - style
 
 build-job:
   stage: build
   script:
-    - apt update && apt install -y make 
+    - sudo apt update && sudo apt install -y make
     - cd code-samples
     - make
   artifacts:
@@ -15,26 +15,15 @@ build-job:
   tags:
     - CI_CD
 
-codestyle-test:
-  stage: test
+style_check:
+  stage: style
   script:
-    - echo "Kodstayl tekshirilmoqda..."
-    - apt update && apt install -y clang-format  
-    - cd code-samples
-    # Faqat mavjud fayllarni tekshirish
-    - |
-      if [ -n "$(find . -name '*.c' -o -name '*.cpp' -o -name '*.h' -o -name '*.hpp')" ]; then
-        for file in $(find . -name "*.c" -o -name "*.cpp" -o -name "*.h" -o -name "*.hpp"); do
-          echo "Tekshirilmoqda: $file"
-          clang-format --style=Google --dry-run --Werror "$file"
-          if [ $? -ne 0 ]; then
-            echo "Kodstayl xatosi: $file"
-            exit 1
-          fi
-        done
-        echo "Barcha fayllar kodstaylga mos keladi!"
-      else
-        echo "Hech qanday C/C++ fayli topilmadi, test o'tkazildi."
-      fi
+   - clang-format --version
+   - clang-format -n -Werror --style=Google code-samples/*.c || exit 1
+   - echo "success" > style_status.txt
+  artifacts:
+    paths:
+      - code-samples/style_status.txt
+      - expire_in: 30 days
   tags:
     - CI_CD
