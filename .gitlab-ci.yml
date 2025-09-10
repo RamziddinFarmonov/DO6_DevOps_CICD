@@ -1,6 +1,7 @@
 stages:
   - build
   - style
+  - integration_test
 
 build-job:
   stage: build
