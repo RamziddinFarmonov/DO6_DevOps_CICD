@@ -170,8 +170,6 @@ Tuzishdan keyin olingan fayllar (artefaktlar) 30 kundan keyin o'chiriladigan ist
 
 #### Xuddi shu **CI** bosqichini yozing, ki, u integratsiya testlarini ishga tushursin.
 
-##### *SimpleBashUtils* loyihasi uchun o'zing yozgan integratsiya testlarini olishing mumkin.
-
 ##### code-samples papkasidagi loyiha uchun o'z vaqtida integratsiya testlarini yozing. Testlar har qanday tilda (c, bash, python va boshqalar.) yozilishi va tuzilgan dasturni turli holatlarda uning ishlashini tekshirish uchun chaqirishi mumkin.
 
 ##### Kodstaylni yig'ish va sinovdan o'tkazish muvaffaqiyatli bo'lsagina, ushbu bosqichni avtomatik ravishda ishga tushiring.

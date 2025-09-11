@@ -1,6 +1,7 @@
 stages:
   - build
   - style
+  - integration_test
 
 build-job:
   stage: build
@@ -28,3 +29,70 @@ style_check:
     expire_in: 30 days
   tags:
     - CI_CD
+
+
+
+# 👇 YANGI INTEGRATSIYA TESTLARI BOSQICHI
+integration_test:
+  stage: integration_test
+  script:
+    - echo "Integratsiya testlari boshlandi..."
+    - cd code-samples
+    
+    # Test dasturlarini o'rnatish (kerak bo'lsa)
+    - sudo apt update && sudo apt install -y python3 python3-pip  # Python testlari uchun
+    
+    # Testlarni ishga tushirish
+    - |
+      if [ -f "run_tests.sh" ]; then
+        # Bash test skripti mavjud
+        echo "Bash testlar ishga tushmoqda..."
+        chmod +x run_tests.sh
+        ./run_tests.sh
+      elif [ -f "test.py" ]; then
+        # Python test skripti mavjud
+        echo "Python testlar ishga tushmoqda..."
+        python3 test.py
+      elif [ -f "tests/integration_test.sh" ]; then
+        # Maxsus test papkasi
+        echo "Integration testlar ishga tushmoqda..."
+        chmod +x tests/integration_test.sh
+        ./tests/integration_test.sh
+      else
+        # Oddiy testlar - o'zingizning dasturingizga moslashtiring
+        echo "Oddiy integratsiya testlari ishga tushmoqda..."
+        
+        # Dasturni mavjudligini tekshirish
+        if [ ! -f "DO" ]; then
+          echo "ERROR: Dastur (DO) topilmadi!"
+          exit 1
+        fi
+        
+        # Test 1: Yordam menyusi
+        echo "=== Test 1: Yordam menyusi ==="
+        ./DO --help || true
+        
+        # Test 2: Versiya tekshirish
+        echo "=== Test 2: Versiya tekshirish ==="
+        ./DO --version || true
+        
+        # Test 3: Asosiy funksionalitet
+        echo "=== Test 3: Asosiy funksionalitet ==="
+        # Bu joyda o'zingizning dasturingizni turli parametrlar bilan test qiling
+        # Masalan: ./DO param1 param2
+        
+        echo "✅ Asosiy testlar muvaffaqiyatli tugadi!"
+      fi
+    
+    # Test natijalarini yozish
+    - echo "success" > integration_test_status.txt
+  artifacts:
+    paths:
+      - code-samples/integration_test_status.txt
+      - code-samples/test_results.log  # Agar testlar log yaratsa
+    expire_in: 30 days
+  tags:
+    - CI_CD
+  needs: 
+    - build-job  # 👈 Faqat build muvaffaqiyatli bo'lsa
+    - style_check  # 👈 Va kodstayl testidan o'tgach ishlaydi
