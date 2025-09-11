@@ -1,5 +1,6 @@
 stages:
   - build
+  - style
 build-job:
   stage: build
   script:
@@ -9,6 +10,23 @@ build-job:
   artifacts:
     paths:
       - code-samples/build/
+    expire_in: 30 days
+  tags:
+    - CI_CD
+
+
+style_check:
+  - style
+build-job:
+  stage: build
+  script:
+    - clang-format --version || echo "Clang-format yuq" && exit 0 
+    - cd code-samples
+    - clang-format -n -Werror --style=Google *.c || exit 1
+    - echo "success" > style_status.txt
+  artifacts:
+    paths:
+      - code-samples/style_status.txt
     expire_in: 30 days
   tags:
     - CI_CD
