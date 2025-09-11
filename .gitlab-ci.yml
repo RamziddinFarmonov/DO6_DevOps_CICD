@@ -3,6 +3,7 @@ stages:
   - style
   - integration_test
   - deploy
+  - notify
 
 build-job:
   stage: build
@@ -126,3 +127,87 @@ deploy_production:
     - style_check
     - integration_test  # Barcha oldingi bosqichlar tugagach
   when: manual  # Qo'lda ishga tushirish
+
+
+
+
+
+notify_build:
+  stage: notify
+  script:
+    - cd code-samples
+    - chmod +x telegram_notify.sh
+    - |
+      if [ "$CI_JOB_STATUS" = "success" ]; then
+        ./telegram_notify.sh "Build" "success" "Dastur muvaffaqiyatli yig'ildi"
+      else
+        ./telegram_notify.sh "Build" "failed" "Build jarayoni muvaffaqiyatsiz tugadi"
+      fi
+  tags:
+    - CI_CD
+  needs: ["build-job"]
+  when: always 
+
+notify_style:
+  stage: notify
+  script:
+    - cd code-samples
+    - chmod +x telegram_notify.sh
+    - |
+      if [ "$CI_JOB_STATUS" = "success" ]; then
+        ./telegram_notify.sh "Kodstayl" "success" "Kodstayl tekshiruvidan muvaffaqiyatli o'tildi"
+      else
+        ./telegram_notify.sh "Kodstayl" "failed" "Kodstayl tekshiruvida xatolar topildi"
+      fi
+  tags:
+    - CI_CD
+  needs: ["style_check"]
+  when: always
+
+notify_integration:
+  stage: notify
+  script:
+    - cd code-samples
+    - chmod +x telegram_notify.sh
+    - |
+      if [ "$CI_JOB_STATUS" = "success" ]; then
+        ./telegram_notify.sh "Integratsiya Test" "success" "Integratsiya testlaridan muvaffaqiyatli o'tildi"
+      else
+        ./telegram_notify.sh "Integratsiya Test" "failed" "Integratsiya testlarida xatolar topildi"
+      fi
+  tags:
+    - CI_CD
+  needs: ["integration_test"]
+  when: always
+
+notify_deploy:
+  stage: notify
+  script:
+    - cd code-samples
+    - chmod +x telegram_notify.sh
+    - |
+      if [ "$CI_JOB_STATUS" = "success" ]; then
+        ./telegram_notify.sh "Deploy" "success" "Dastur production serverga muvaffaqiyatli joylashtirildi"
+      else
+        ./telegram_notify.sh "Deploy" "failed" "Deploy jarayoni muvaffaqiyatsiz tugadi"
+      fi
+  tags:
+    - CI_CD
+  needs: ["deploy_production"]
+  when: always
+
+notify_pipeline:
+  stage: notify
+  script:
+    - cd code-samples
+    - chmod +x telegram_notify.sh
+    - |
+      if [ "$CI_PIPELINE_STATUS" = "success" ]; then
+        ./telegram_notify.sh "Pipeline" "success" "Butun pipeline muvaffaqiyatli yakunlandi 🎉"
+      else
+        ./telegram_notify.sh "Pipeline" "failed" "Pipeline muvaffaqiyatsiz yakunlandi"
+      fi
+  tags:
+    - CI_CD
+  needs: []
+  when: always
