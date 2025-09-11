@@ -2,6 +2,7 @@ stages:
   - build
   - style
   - integration_test
+  - deploy
 
 build-job:
   stage: build
@@ -69,3 +70,59 @@ integration_test:
   needs: 
     - build-job
     - style_check
+
+
+
+deploy_production:
+  stage: deploy
+  script:
+    - echo "Deploy bosqichi boshlandi..."
+    - cd code-samples
+    
+    # SSH kalitni sozlash
+    - mkdir -p ~/.ssh
+    - echo "$DEPLOY_SSH_PRIVATE_KEY" > ~/.ssh/id_rsa_gitlab_deploy
+    - chmod 600 ~/.ssh/id_rsa_gitlab_deploy
+    
+    # SSH known_hosts qo'shish
+    - ssh-keyscan -H $DEPLOY_SERVER_IP >> ~/.ssh/known_hosts
+    
+    # Deploy skriptini ishga tushirish
+    - |
+      echo "Fayllarni ikkinchi serverga ko'chiramiz..."
+      
+      # Dasturni ko'chirish
+      if [ -f "DO" ]; then
+        scp -i ~/.ssh/id_rsa_gitlab_deploy DO $DEPLOY_SERVER_USER@$DEPLOY_SERVER_IP:/tmp/
+        ssh -i ~/.ssh/id_rsa_gitlab_deploy $DEPLOY_SERVER_USER@$DEPLOY_SERVER_IP "
+          sudo mv /tmp/DO /usr/local/bin/
+          sudo chmod +x /usr/local/bin/DO
+          sudo chown root:root /usr/local/bin/DO
+          echo 'Dastur muvaffaqiyatli o\'rnatildi'
+          /usr/local/bin/DO --version
+        "
+      fi
+      
+      # Build papkasini ko'chirish (agar kerak bo'lsa)
+      if [ -d "build" ]; then
+        scp -i ~/.ssh/id_rsa_gitlab_deploy -r build/ $DEPLOY_SERVER_USER@$DEPLOY_SERVER_IP:/tmp/
+        ssh -i ~/.ssh/id_rsa_gitlab_deploy $DEPLOY_SERVER_USER@$DEPLOY_SERVER_IP "
+          sudo mkdir -p /usr/local/bin/myapp
+          sudo cp -r /tmp/build/* /usr/local/bin/myapp/
+          echo 'Build fayllari muvaffaqiyatli ko\'chirildi'
+        "
+      fi
+      
+      echo " Deploy muvaffaqiyatli tugadi!"
+      echo "success" > deploy_status.txt
+  artifacts:
+    paths:
+      - code-samples/deploy_status.txt
+    expire_in: 30 days
+  tags:
+    - CI_CD
+  needs: 
+    - build-job
+    - style_check
+    - integration_test  # Barcha oldingi bosqichlar tugagach
+  when: manual  # Qo'lda ishga tushirish

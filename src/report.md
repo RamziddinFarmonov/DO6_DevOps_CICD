@@ -191,20 +191,12 @@ Tuzishdan keyin olingan fayllar (artefaktlar) 30 kundan keyin o'chiriladigan ist
 ##### Oldingi barcha bosqichlar muvaffaqiyatli bo'lishi sharti bilan ushbu bosqichni qo'lda ishga tushiring.
 
 ##### **ssh** va **scp** foydalanib, yig’ishdan so'ng olingan fayllarni (artefaktlar) ikkinchi virtual mashinaning */usr/local/bin* direktoriyasiga ko'chiruvchi bash skriptini yozing.
-*Bu yerda sizga D02_LinuxNetwork loyihasida olingan bilimlar yordam berishi mumkin.*
-
-- O'tkazish qanday sodir bo'lishini script bo’yicha tushuntirishga tayyor bo'ling.
 
 ##### _.gitlab-ci.yml_ faylida yozma skriptni ishga tushirish bosqichini qo'shing.**
 
 ##### Xato holatida, payplaynni "feyl" qiling.*
 
-Natijada, ikkinchi virtual mashinada *SimpleBashUtils* loyihasidan (*cat* va *grep*) yoki code-samples papkasidan (*DO*) foydalanishga tayyor ilova olishingiz kerak (bu, siz nima qildingizga bog'liq).
-
 ##### Virtual mashinalarning obrazlari dampini saqlang.
-**P.S. Git-ga hech qachon damplarni saqlamang!**
-- Repozitoriydagi so'nggi kommitga ega bo’lgan payplaynni ishga tushirishni unutmang.
-
 ### Part 6. Qo'shimcha. Bildirishnomalar
 
 `-` Bu yerda sizning navbatdagi topshirig'ingiz Nobel laureatlari uchun maxsus bajarilayotgani yozilgan. Ular mukofotni nima sababdan olgani bu yerda aytilmagan, lekin aniq **gitlab-runner** bilan ishlash qobiliyati uchun emas.
