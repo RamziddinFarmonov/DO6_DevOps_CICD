@@ -131,14 +131,13 @@ deploy_production:
 
 
 
-
 notify_build:
   stage: notify
   script:
     - cd code-samples
     - chmod +x telegram_notify.sh
     - |
-      if [ "$CI_JOB_STATUS" = "success" ]; then
+      if [ -f "build_status.txt" ] && [ "$(cat build_status.txt)" = "success" ]; then
         ./telegram_notify.sh "Build" "success" "Dastur muvaffaqiyatli yig'ildi"
       else
         ./telegram_notify.sh "Build" "failed" "Build jarayoni muvaffaqiyatsiz tugadi"
@@ -146,7 +145,7 @@ notify_build:
   tags:
     - CI_CD
   needs: ["build-job"]
-  when: always 
+  when: always
 
 notify_style:
   stage: notify
@@ -154,7 +153,7 @@ notify_style:
     - cd code-samples
     - chmod +x telegram_notify.sh
     - |
-      if [ "$CI_JOB_STATUS" = "success" ]; then
+      if [ -f "style_status.txt" ] && [ "$(cat style_status.txt)" = "success" ]; then
         ./telegram_notify.sh "Kodstayl" "success" "Kodstayl tekshiruvidan muvaffaqiyatli o'tildi"
       else
         ./telegram_notify.sh "Kodstayl" "failed" "Kodstayl tekshiruvida xatolar topildi"
@@ -170,7 +169,7 @@ notify_integration:
     - cd code-samples
     - chmod +x telegram_notify.sh
     - |
-      if [ "$CI_JOB_STATUS" = "success" ]; then
+      if [ -f "test_status.txt" ] && [ "$(cat test_status.txt)" = "success" ]; then
         ./telegram_notify.sh "Integratsiya Test" "success" "Integratsiya testlaridan muvaffaqiyatli o'tildi"
       else
         ./telegram_notify.sh "Integratsiya Test" "failed" "Integratsiya testlarida xatolar topildi"
@@ -186,7 +185,7 @@ notify_deploy:
     - cd code-samples
     - chmod +x telegram_notify.sh
     - |
-      if [ "$CI_JOB_STATUS" = "success" ]; then
+      if [ -f "deploy_status.txt" ] && [ "$(cat deploy_status.txt)" = "success" ]; then
         ./telegram_notify.sh "Deploy" "success" "Dastur production serverga muvaffaqiyatli joylashtirildi"
       else
         ./telegram_notify.sh "Deploy" "failed" "Deploy jarayoni muvaffaqiyatsiz tugadi"
@@ -202,7 +201,8 @@ notify_pipeline:
     - cd code-samples
     - chmod +x telegram_notify.sh
     - |
-      if [ "$CI_PIPELINE_STATUS" = "success" ]; then
+      # Pipeline holatini tekshirish
+      if [ -f "deploy_status.txt" ] && [ "$(cat deploy_status.txt)" = "success" ]; then
         ./telegram_notify.sh "Pipeline" "success" "Butun pipeline muvaffaqiyatli yakunlandi 🎉"
       else
         ./telegram_notify.sh "Pipeline" "failed" "Pipeline muvaffaqiyatsiz yakunlandi"
