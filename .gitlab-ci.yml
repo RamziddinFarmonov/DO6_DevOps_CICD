@@ -16,7 +16,7 @@ build-job:
     - CI_CD
 
 style_check:
-  stage: style  \
+  stage: style  
   script:
     - clang-format --version || echo "Clang-format yo'q" && exit 0 
     - cd code-samples
