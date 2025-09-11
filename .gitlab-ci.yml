@@ -130,7 +130,6 @@ deploy_production:
 
 
 
-
 notify_build:
   stage: notify
   script:
@@ -179,34 +178,14 @@ notify_integration:
   needs: ["integration_test"]
   when: always
 
-notify_deploy:
-  stage: notify
-  script:
-    - cd code-samples
-    - chmod +x telegram_notify.sh
-    - |
-      if [ -f "deploy_status.txt" ] && [ "$(cat deploy_status.txt)" = "success" ]; then
-        ./telegram_notify.sh "Deploy" "success" "Dastur production serverga muvaffaqiyatli joylashtirildi"
-      else
-        ./telegram_notify.sh "Deploy" "failed" "Deploy jarayoni muvaffaqiyatsiz tugadi"
-      fi
-  tags:
-    - CI_CD
-  needs: ["deploy_production"]
-  when: always
-
 notify_pipeline:
   stage: notify
   script:
     - cd code-samples
     - chmod +x telegram_notify.sh
     - |
-      # Pipeline holatini tekshirish
-      if [ -f "deploy_status.txt" ] && [ "$(cat deploy_status.txt)" = "success" ]; then
-        ./telegram_notify.sh "Pipeline" "success" "Butun pipeline muvaffaqiyatli yakunlandi 🎉"
-      else
-        ./telegram_notify.sh "Pipeline" "failed" "Pipeline muvaffaqiyatsiz yakunlandi"
-      fi
+      # Oddiy pipeline xabari
+      ./telegram_notify.sh "Pipeline" "success" "Pipeline boshlandi"
   tags:
     - CI_CD
   needs: []

@@ -34,15 +34,6 @@ ${CI_PIPELINE_URL:+[Pipeline Ko'rish]($CI_PIPELINE_URL)}"
 # Telegramga xabar yuborish
 curl -s -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" \
     -H "Content-Type: application/json" \
-    -d @- <<EOF
-{
-    "chat_id": "$CHAT_ID",
-    "text": "$MESSAGE_TEXT",
-    "parse_mode": "Markdown",
-    "disable_web_page_preview": true
-}
-EOF
+    -d "{\"chat_id\": \"$CHAT_ID\", \"text\": \"$MESSAGE_TEXT\", \"parse_mode\": \"Markdown\", \"disable_web_page_preview\": true}"
 
 echo "Telegram bildirishnoma yuborildi: $STAGE - $STATUS"
-
-
