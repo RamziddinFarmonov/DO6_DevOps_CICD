@@ -130,63 +130,48 @@ deploy_production:
 
 
 
+
+
+
 notify_build:
   stage: notify
   script:
     - cd code-samples
     - chmod +x telegram_notify.sh
-    - |
-      if [ -f "build_status.txt" ] && [ "$(cat build_status.txt)" = "success" ]; then
-        ./telegram_notify.sh "Build" "success" "Dastur muvaffaqiyatli yig'ildi"
-      else
-        ./telegram_notify.sh "Build" "failed" "Build jarayoni muvaffaqiyatsiz tugadi"
-      fi
+    - ./telegram_notify.sh "Build" "success" "Dastur muvaffaqiyatli yig'ildi"
   tags:
     - CI_CD
   needs: ["build-job"]
-  when: always
+  when: on_success
 
 notify_style:
   stage: notify
   script:
     - cd code-samples
     - chmod +x telegram_notify.sh
-    - |
-      if [ -f "style_status.txt" ] && [ "$(cat style_status.txt)" = "success" ]; then
-        ./telegram_notify.sh "Kodstayl" "success" "Kodstayl tekshiruvidan muvaffaqiyatli o'tildi"
-      else
-        ./telegram_notify.sh "Kodstayl" "failed" "Kodstayl tekshiruvida xatolar topildi"
-      fi
+    - ./telegram_notify.sh "Style Check" "success" "Kodstayl tekshiruvidan o'tildi"
   tags:
     - CI_CD
   needs: ["style_check"]
-  when: always
+  when: on_success
 
-notify_integration:
+notify_test:
   stage: notify
   script:
     - cd code-samples
     - chmod +x telegram_notify.sh
-    - |
-      if [ -f "test_status.txt" ] && [ "$(cat test_status.txt)" = "success" ]; then
-        ./telegram_notify.sh "Integratsiya Test" "success" "Integratsiya testlaridan muvaffaqiyatli o'tildi"
-      else
-        ./telegram_notify.sh "Integratsiya Test" "failed" "Integratsiya testlarida xatolar topildi"
-      fi
+    - ./telegram_notify.sh "Integration Test" "success" "Testlar muvaffaqiyatli tugadi"
   tags:
     - CI_CD
   needs: ["integration_test"]
-  when: always
+  when: on_success
 
 notify_pipeline:
   stage: notify
   script:
     - cd code-samples
     - chmod +x telegram_notify.sh
-    - |
-      # Oddiy pipeline xabari
-      ./telegram_notify.sh "Pipeline" "success" "Pipeline boshlandi"
+    - ./telegram_notify.sh "Pipeline" "success" "Barcha bosqichlar muvaffaqiyatli yakunlandi 🎉"
   tags:
     - CI_CD
-  needs: []
-  when: always
+  when: on_success
