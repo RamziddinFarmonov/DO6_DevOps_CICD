@@ -4,11 +4,9 @@ STAGE=$1
 STATUS=$2
 MESSAGE=$3
 
-# GitLab variables dan yoki hardcoded
 BOT_TOKEN="${TELEGRAM_BOT_TOKEN:-8489331018:AAEqTeyAb-rSEFLt5xmBJDM01FSqJMX6_a0}"
 CHAT_ID="${TELEGRAM_CHAT_ID:-8135506421}"
 
-# Status emoji
 case "$STATUS" in
     "success") EMOJI="✅" ;;
     "failed") EMOJI="❌" ;;

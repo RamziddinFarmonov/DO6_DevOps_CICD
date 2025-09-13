@@ -5,6 +5,7 @@ stages:
   - deploy
   - notify
 
+
 build-job:
   stage: build
   script:
@@ -74,6 +75,7 @@ integration_test:
 
 
 
+
 deploy_production:
   stage: deploy
   script:
@@ -127,8 +129,6 @@ deploy_production:
     - style_check
     - integration_test  # Barcha oldingi bosqichlar tugagach
   when: manual  # Qo'lda ishga tushirish
-
-
 
 
 
